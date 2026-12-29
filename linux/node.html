@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js with NVM (Linux)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Linux guides</a>
+
+    <h1>📦 Node.js with NVM</h1>
+    <p class="subtitle">Install and switch between Node.js versions</p>
+
+    <div class="card">
+        <h2>Install NVM</h2>
+        <p>Install with the official script:</p>
+        <pre><code>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash</code></pre>
+        <div class="tip"><strong>💡 Tip:</strong> Check the <a href="https://github.com/nvm-sh/nvm#installing-and-updating" target="_blank">NVM page</a> for a newer version number. The script adds its lines to your shell config; the config in the <a href="zsh.html">Zsh guide</a> already has them.</div>
+        <p>Close and reopen the terminal, then check:</p>
+        <pre><code>nvm --version</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Install Node.js</h2>
+        <pre><code>nvm install --lts
+nvm alias default 'lts/*'
+node --version</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Essential commands</h2>
+        <table class="command-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>nvm install --lts</code></td><td>Install the latest LTS release</td></tr><tr><td><code>nvm install node</code></td><td>Install the latest release (not necessarily LTS)</td></tr><tr><td><code>nvm install &lt;version&gt;</code></td><td>Install a specific version</td></tr><tr><td><code>nvm use &lt;version&gt;</code></td><td>Switch version</td></tr><tr><td><code>nvm ls</code></td><td>List installed versions</td></tr><tr><td><code>nvm ls-remote --lts</code></td><td>List available LTS versions</td></tr><tr><td><code>nvm current</code></td><td>Show the active version</td></tr><tr><td><code>nvm alias default &lt;version&gt;</code></td><td>Set the default for new terminals</td></tr><tr><td><code>nvm uninstall &lt;version&gt;</code></td><td>Remove a version</td></tr></tbody></table>
+    </div>
+
+    <div class="card">
+        <h2>Per-project versions</h2>
+        <p>Put a <code>.nvmrc</code> file in the project root, then run <code>nvm use</code> there:</p>
+        <pre><code>echo "24" &gt; .nvmrc
+nvm install
+nvm use</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Troubleshooting</h2>
+        <h3>nvm: command not found</h3>
+        <p>Check that the NVM lines are in your <code>~/.zshrc</code> (or <code>~/.bashrc</code>), then reopen the terminal:</p>
+        <pre><code>export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] &amp;&amp; \. "$NVM_DIR/nvm.sh"</code></pre>
+    </div>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

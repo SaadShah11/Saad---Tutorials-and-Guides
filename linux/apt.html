@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APT Packages (Linux)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Linux guides</a>
+
+    <h1>📦 APT Packages</h1>
+    <p class="subtitle">Installing software on Ubuntu and Debian</p>
+
+    <div class="card">
+        <h2>Update the system</h2>
+        <p>APT is built in, so there is nothing to install. Start by updating:</p>
+        <pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre>
+        <p>Then add the basics:</p>
+        <pre><code>sudo apt install -y build-essential curl wget git unzip</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Essential commands</h2>
+        <table class="command-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>sudo apt update</code></td><td>Refresh the package lists</td></tr><tr><td><code>sudo apt upgrade</code></td><td>Upgrade installed packages</td></tr><tr><td><code>sudo apt install &lt;package&gt;</code></td><td>Install a package</td></tr><tr><td><code>sudo apt remove &lt;package&gt;</code></td><td>Remove a package</td></tr><tr><td><code>sudo apt autoremove</code></td><td>Remove dependencies nothing needs</td></tr><tr><td><code>apt search &lt;term&gt;</code></td><td>Search for packages</td></tr><tr><td><code>apt show &lt;package&gt;</code></td><td>Show package details</td></tr><tr><td><code>apt list --installed</code></td><td>List installed packages</td></tr><tr><td><code>apt list --upgradable</code></td><td>List available updates</td></tr></tbody></table>
+    </div>
+
+    <div class="card">
+        <h2>Command-line tools</h2>
+        <pre><code>sudo apt install -y eza bat ripgrep fd-find fzf tealdeer htop tree jq</code></pre>
+        <div class="note"><strong>⚠️ Note:</strong> <code>eza</code> needs Ubuntu 24.04 or Debian 13 or newer. On Ubuntu and Debian, <code>bat</code> runs as <code>batcat</code> and <code>fd</code> runs as <code>fdfind</code>. <code>tealdeer</code> provides the <code>tldr</code> command; run <code>tldr --update</code> once.</div>
+        <p>Optional aliases for your <code>~/.zshrc</code>:</p>
+        <pre><code>alias bat="batcat"
+alias fd="fdfind"
+alias ll="eza -la --icons"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Desktop apps</h2>
+        <p>Ubuntu includes Snap, which covers most desktop apps:</p>
+        <pre><code>sudo snap install code --classic
+sudo snap install slack
+sudo snap install discord
+sudo snap install firefox</code></pre>
+        <p>For Docker, follow the official <a href="https://docs.docker.com/engine/install/" target="_blank">Docker Engine instructions</a>.</p>
+    </div>
+
+    <div class="card">
+        <h2>Save and restore your packages</h2>
+        <p>Save the list of packages you installed yourself:</p>
+        <pre><code>apt-mark showmanual &gt; ~/packages.txt</code></pre>
+        <p>On a new machine running the same release:</p>
+        <pre><code>sudo apt update
+xargs -a ~/packages.txt sudo apt install -y</code></pre>
+    </div>
+
+    <p class="next">Next: <a href="git.html">Git with multiple accounts →</a></p>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

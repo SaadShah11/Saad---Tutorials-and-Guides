@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homebrew (macOS)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to macOS guides</a>
+
+    <h1>🍺 Homebrew</h1>
+    <p class="subtitle">The package manager for macOS</p>
+
+<!-- ==================== HOMEBREW SECTION ==================== -->
+    <div class="card" id="homebrew">
+        <h2>🍺 Homebrew - The Package Manager</h2>
+        <p>Homebrew is the essential package manager for macOS. It lets you install, update, and manage software from the command line with simple commands.</p>
+
+        <h3>Step 1: Install Homebrew</h3>
+        <p>Open <strong>Terminal</strong> (press <kbd>⌘</kbd> + <kbd>Space</kbd>, type "Terminal") and paste this command:</p>
+        <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+        
+        <div class="note">
+            <strong>⚠️ Note:</strong> You'll be prompted to enter your Mac password. The characters won't appear as you type—this is normal. Press Enter when done.
+        </div>
+
+        <h3>Step 2: Add Homebrew to Your PATH</h3>
+        <p>After installation, Homebrew will show you commands to add it to your PATH. For Apple Silicon Macs (M1 or newer), run:</p>
+        <pre><code>echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"</code></pre>
+
+        <p>For Intel Macs, run:</p>
+        <pre><code>echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/usr/local/bin/brew shellenv)"</code></pre>
+
+        <h3>Step 3: Verify Installation</h3>
+        <p>Close and reopen Terminal, then run:</p>
+        <pre><code>brew --version</code></pre>
+        <p>You should see something like: <code>Homebrew 4.x.x</code></p>
+
+        <div class="tip">
+            <strong>💡 Tip:</strong> Run <code>brew doctor</code> to check if your Homebrew installation is healthy and see any recommended fixes.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📦 Essential Homebrew Commands</h2>
+        <p>Here are the commands you'll use most often:</p>
+
+        <table class="command-table">
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>brew install &lt;package&gt;</code></td>
+                    <td>Install a command-line tool (e.g., <code>brew install git</code>)</td>
+                </tr>
+                <tr>
+                    <td><code>brew install --cask &lt;app&gt;</code></td>
+                    <td>Install a GUI application (e.g., <code>brew install --cask visual-studio-code</code>)</td>
+                </tr>
+                <tr>
+                    <td><code>brew uninstall &lt;package&gt;</code></td>
+                    <td>Remove a package</td>
+                </tr>
+                <tr>
+                    <td><code>brew list</code></td>
+                    <td>Show all installed packages</td>
+                </tr>
+                <tr>
+                    <td><code>brew search &lt;term&gt;</code></td>
+                    <td>Search for available packages</td>
+                </tr>
+                <tr>
+                    <td><code>brew update</code></td>
+                    <td>Update Homebrew itself and package lists</td>
+                </tr>
+                <tr>
+                    <td><code>brew upgrade</code></td>
+                    <td>Upgrade all installed packages to latest versions</td>
+                </tr>
+                <tr>
+                    <td><code>brew upgrade &lt;package&gt;</code></td>
+                    <td>Upgrade a specific package</td>
+                </tr>
+                <tr>
+                    <td><code>brew outdated</code></td>
+                    <td>List packages that have updates available</td>
+                </tr>
+                <tr>
+                    <td><code>brew info &lt;package&gt;</code></td>
+                    <td>Show info about a package</td>
+                </tr>
+                <tr>
+                    <td><code>brew cleanup</code></td>
+                    <td>Remove old versions of packages to free up space</td>
+                </tr>
+                <tr>
+                    <td><code>brew doctor</code></td>
+                    <td>Check for potential problems with your installation</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>🚀 Installing Popular Apps with Homebrew</h2>
+        <p>Instead of downloading apps from websites, use Homebrew casks for easy installation and updates.</p>
+
+        <h3>Development Tools</h3>
+        <pre><code># Code Editors
+brew install --cask visual-studio-code
+brew install --cask cursor
+brew install --cask sublime-text
+
+# Terminals
+brew install --cask iterm2
+brew install --cask warp
+
+# Version Control
+brew install git
+brew install --cask github
+brew install --cask sourcetree
+
+# Containers & VMs
+brew install --cask docker-desktop
+brew install --cask orbstack</code></pre>
+
+        <h3>Productivity Apps</h3>
+        <pre><code># Browsers
+brew install --cask google-chrome
+brew install --cask firefox
+
+# Communication
+brew install --cask slack
+brew install --cask discord
+brew install --cask zoom
+
+# Utilities
+brew install --cask raycast          # Spotlight replacement
+brew install --cask rectangle        # Window management
+brew install --cask alt-tab          # Better app switcher
+brew install --cask the-unarchiver   # Extract archives
+brew install --cask appcleaner       # Completely remove apps</code></pre>
+
+        <h3>Command-Line Tools</h3>
+        <pre><code># Modern CLI replacements
+brew install eza          # Better ls (file listing)
+brew install bat          # Better cat (file viewing)
+brew install ripgrep      # Better grep (searching)
+brew install fd           # Better find (file finding)
+brew install fzf          # Fuzzy finder
+brew install tlrc         # Simplified man pages (the tldr command)
+brew install htop         # Better process viewer
+brew install tree         # Directory tree view
+brew install jq           # JSON processor
+brew install wget         # File downloader</code></pre>
+
+        <div class="tip">
+            <strong>💡 Pro Tip:</strong> After installing <code>eza</code>, you can add these aliases to your <code>~/.zshrc</code>:
+            <pre><code>alias ls="eza --icons"
+alias ll="eza -la --icons"
+alias lt="eza --tree --icons"</code></pre>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🔧 Maintaining Homebrew</h2>
+        <p>Keep your system clean and up-to-date with these maintenance commands:</p>
+
+        <h3>Regular Maintenance Routine</h3>
+        <p>Run this weekly to keep everything updated:</p>
+        <pre><code># Update Homebrew and see what's outdated
+brew update
+
+# Show packages that need updating
+brew outdated
+
+# Upgrade all packages
+brew upgrade
+
+# Clean up old versions
+brew cleanup
+
+# Check for issues
+brew doctor</code></pre>
+
+        <h3>One-Liner for Quick Maintenance</h3>
+        <pre><code>brew update && brew upgrade && brew cleanup</code></pre>
+
+        <div class="note">
+            <strong>⚠️ Note:</strong> Some cask apps (like Chrome) update themselves. Run <code>brew upgrade --greedy</code> to force-update all casks regardless of auto-update settings.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📋 Export & Restore Your Setup</h2>
+        <p>Homebrew can create a "Brewfile" that lists all your installed packages, making it easy to set up a new Mac.</p>
+
+        <h3>Export Your Current Setup</h3>
+        <pre><code># Create a Brewfile in your home directory
+brew bundle dump --file=~/Brewfile
+
+# View what was exported
+cat ~/Brewfile</code></pre>
+
+        <h3>Restore on a New Mac</h3>
+        <p>Copy your Brewfile to the new Mac, then run:</p>
+        <pre><code># Install everything from the Brewfile
+brew bundle --file=~/Brewfile</code></pre>
+
+        <div class="tip">
+            <strong>💡 Tip:</strong> Store your Brewfile in a Git repo (like a dotfiles repo) so you always have it backed up!
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>❓ Troubleshooting</h2>
+
+        <h3>Command Not Found After Install</h3>
+        <p>If you install something but the command isn't found:</p>
+        <ol>
+            <li>Close and reopen Terminal</li>
+            <li>Or run: <code>source ~/.zprofile</code></li>
+            <li>Check it's installed: <code>brew list | grep package-name</code></li>
+        </ol>
+
+        <h3>Permission Errors</h3>
+        <p>If you get permission errors, run:</p>
+        <pre><code>sudo chown -R $(whoami) $(brew --prefix)/*</code></pre>
+
+        <h3>Check Homebrew Health</h3>
+        <pre><code>brew doctor</code></pre>
+        <p>This will identify and suggest fixes for common issues.</p>
+
+        <h3>Reinstall Homebrew</h3>
+        <p>If things are really broken, you can uninstall and reinstall:</p>
+        <pre><code># Uninstall Homebrew
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)"
+
+# Then reinstall using Step 1 above</code></pre>
+    </div>
+    <p class="next">Next: <a href="git.html">Git with multiple accounts →</a></p>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

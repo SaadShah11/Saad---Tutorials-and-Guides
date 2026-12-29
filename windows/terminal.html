@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Setup (Windows)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Windows guides</a>
+
+    <h1>⚡ Terminal Setup</h1>
+    <p class="subtitle">Windows Terminal, PowerShell and Oh My Posh (the Windows take on Oh My Zsh)</p>
+
+    <div class="card">
+        <h2>1. Install the tools</h2>
+        <pre><code>winget install --id Microsoft.WindowsTerminal -e
+winget install --id Microsoft.PowerShell -e
+winget install --id JanDeDobbeleer.OhMyPosh -e --source winget</code></pre>
+        <p>Close everything, open <strong>Windows Terminal</strong>, and pick the <strong>PowerShell</strong> profile (version 7, not "Windows PowerShell").</p>
+    </div>
+
+    <div class="card">
+        <h2>2. Install and set the font</h2>
+        <pre><code>oh-my-posh font install meslo</code></pre>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> to open the Windows Terminal <code>settings.json</code> and set the font under <code>profiles.defaults</code>:</p>
+        <pre><code>"defaults": {
+    "font": { "face": "MesloLGM Nerd Font" }
+}</code></pre>
+        <p>For VS Code / Cursor, add this to your user settings:</p>
+        <pre><code>"terminal.integrated.fontFamily": "MesloLGM Nerd Font"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>3. Set up your profile</h2>
+        <p>Open your PowerShell profile, creating it if needed:</p>
+        <pre><code>if (!(Test-Path $PROFILE)) { New-Item -Path $PROFILE -ItemType File -Force }
+notepad $PROFILE</code></pre>
+        <p>Add these lines and save:</p>
+        <pre><code># Prompt theme
+oh-my-posh init pwsh --config 'jandedobbeleer' | Invoke-Expression
+
+# Suggestions from history (press the right arrow to accept)
+Set-PSReadLineOption -PredictionSource History
+
+# Shortcuts
+Set-Alias c Clear-Host
+function .. { Set-Location .. }
+function ... { Set-Location ..\.. }</code></pre>
+        <p>Reopen the terminal to apply.</p>
+    </div>
+
+    <div class="card">
+        <h2>Troubleshooting</h2>
+        <h3>"Running scripts is disabled on this system"</h3>
+        <p>Allow local scripts for your user:</p>
+        <pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></pre>
+        <h3>Icons show as boxes</h3>
+        <p>The terminal is not using the Nerd Font. Recheck step 2.</p>
+    </div>
+
+    <p class="next">Next: <a href="node.html">Node.js with NVM →</a></p>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

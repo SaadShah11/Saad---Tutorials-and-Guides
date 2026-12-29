@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winget (Windows)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Windows guides</a>
+
+    <h1>📦 Winget</h1>
+    <p class="subtitle">The package manager built into Windows</p>
+
+    <div class="card">
+        <h2>Check that Winget works</h2>
+        <p>Windows 11 and current Windows 10 include it. Open <strong>PowerShell</strong> and run:</p>
+        <pre><code>winget --version</code></pre>
+        <div class="tip"><strong>💡 Tip:</strong> If the command is missing, install or update <strong>App Installer</strong> from the Microsoft Store.</div>
+    </div>
+
+    <div class="card">
+        <h2>Essential commands</h2>
+        <table class="command-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>winget search &lt;term&gt;</code></td><td>Search for packages</td></tr><tr><td><code>winget install --id &lt;id&gt; -e</code></td><td>Install by exact ID</td></tr><tr><td><code>winget uninstall --id &lt;id&gt;</code></td><td>Remove a package</td></tr><tr><td><code>winget list</code></td><td>List installed software</td></tr><tr><td><code>winget upgrade</code></td><td>Show available updates</td></tr><tr><td><code>winget upgrade --all</code></td><td>Update everything</td></tr><tr><td><code>winget show --id &lt;id&gt;</code></td><td>Show package details</td></tr></tbody></table>
+    </div>
+
+    <div class="card">
+        <h2>Development tools</h2>
+        <pre><code>winget install --id Microsoft.VisualStudioCode -e
+winget install --id Anysphere.Cursor -e
+winget install --id Git.Git -e
+winget install --id GitHub.GitHubDesktop -e
+winget install --id Microsoft.WindowsTerminal -e
+winget install --id Microsoft.PowerShell -e
+winget install --id Docker.DockerDesktop -e</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Apps and utilities</h2>
+        <pre><code>winget install --id Google.Chrome -e
+winget install --id Mozilla.Firefox -e
+winget install --id SlackTechnologies.Slack -e
+winget install --id Discord.Discord -e
+winget install --id Zoom.Zoom -e
+winget install --id Microsoft.PowerToys -e
+winget install --id 7zip.7zip -e</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Command-line tools</h2>
+        <pre><code>winget install --id eza-community.eza -e
+winget install --id sharkdp.bat -e
+winget install --id BurntSushi.ripgrep.MSVC -e
+winget install --id sharkdp.fd -e
+winget install --id junegunn.fzf -e
+winget install --id jqlang.jq -e
+winget install --id tldr-pages.tlrc -e</code></pre>
+        <p>Close and reopen PowerShell so the new commands are found.</p>
+    </div>
+
+    <div class="card">
+        <h2>Save and restore your setup</h2>
+        <p>Export what you have:</p>
+        <pre><code>winget export -o "$HOME\winget-packages.json"</code></pre>
+        <p>On a new PC:</p>
+        <pre><code>winget import -i "$HOME\winget-packages.json"</code></pre>
+    </div>
+
+    <p class="next">Next: <a href="git.html">Git with multiple accounts →</a></p>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

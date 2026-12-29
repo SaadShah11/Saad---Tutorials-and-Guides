@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zsh and Oh My Zsh (macOS)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to macOS guides</a>
+
+    <h1>⚡ Zsh and Oh My Zsh</h1>
+    <p class="subtitle">A nicer terminal on macOS, with Powerlevel10k and plugins</p>
+
+    <div class="card">
+        <h2>1. Install Zsh and Oh My Zsh</h2>
+        <p>macOS already uses Zsh, so you only need Oh My Zsh. Install <a href="homebrew.html">Homebrew</a> first, and iTerm2 if you want it:</p>
+        <pre><code>brew install --cask iterm2</code></pre>
+        <p>Install Oh My Zsh:</p>
+        <pre><code>sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"</code></pre>
+        <div class="tip"><strong>💡 Tip:</strong> The installer replaces <code>~/.zshrc</code> and saves your old one as <code>~/.zshrc.pre-oh-my-zsh</code>.</div>
+    </div>
+
+    <div class="card">
+        <h2>2. Theme and font</h2>
+        <p>The theme shows your Git branch and icons. It needs its own font.</p>
+        <h3>Install the theme</h3>
+        <pre><code>git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"</code></pre>
+        <h3>Install the fonts</h3>
+        <p>Download all four <strong>MesloLGS NF</strong> files. Icons look broken without them.</p>
+        <ul><li><a href="https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Regular.ttf" target="_blank">MesloLGS NF Regular.ttf</a></li><li><a href="https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold.ttf" target="_blank">MesloLGS NF Bold.ttf</a></li><li><a href="https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Italic.ttf" target="_blank">MesloLGS NF Italic.ttf</a></li><li><a href="https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold%20Italic.ttf" target="_blank">MesloLGS NF Bold Italic.ttf</a></li></ul>
+        <p>Double-click each file and choose <strong>Install Font</strong>.</p>
+        <h3>Set the font in iTerm2</h3>
+        <p>Go to <strong>iTerm2 → Settings → Profiles → Text</strong> and set <strong>Font</strong> to <code>MesloLGS NF</code>.</p>
+        <h3>Set the font in VS Code / Cursor</h3>
+        <p>Press <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, choose <strong>Open User Settings (JSON)</strong>, and add:</p>
+        <pre><code>"terminal.integrated.fontFamily": "MesloLGS NF"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>3. Plugins</h2>
+        <p><strong>Autosuggestions</strong> suggests commands from your history (press <kbd>→</kbd> to accept). <strong>Syntax highlighting</strong> colors valid commands green and invalid ones red.</p>
+        <pre><code>git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>4. Your .zshrc</h2>
+        <p>Back up your current file first:</p>
+        <pre><code>cp ~/.zshrc ~/.zshrc.backup-$(date +%Y%m%d-%H%M%S)</code></pre>
+        <p>Then run <code>nano ~/.zshrc</code> and replace the contents with this:</p>
+        <pre><code># Enable Powerlevel10k Instant Prompt
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# Path to your oh-my-zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+# Set name of the theme to load.
+# Powerlevel10k provides the git status, icons, and speed.
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+# Standard plugins can be found in $ZSH/plugins/
+# Custom plugins may be added to $ZSH_CUSTOM/plugins/
+plugins=(
+    git
+    zsh-autosuggestions
+    zsh-syntax-highlighting
+    web-search       # Allows typing "google something"
+    copypath         # Copies current folder path
+    copyfile         # Copies file content
+)
+
+source $ZSH/oh-my-zsh.sh
+
+# User configuration
+export LANG=en_US.UTF-8
+
+# Preferred editor for local and remote sessions
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR='vim'
+else
+  export EDITOR='nano'
+fi
+
+# NVM (installed with Homebrew)
+export NVM_DIR="$HOME/.nvm"
+if command -v brew &gt;/dev/null; then
+  [ -s "$(brew --prefix)/opt/nvm/nvm.sh" ] &amp;&amp; \. "$(brew --prefix)/opt/nvm/nvm.sh"
+  [ -s "$(brew --prefix)/opt/nvm/etc/bash_completion.d/nvm" ] &amp;&amp; \. "$(brew --prefix)/opt/nvm/etc/bash_completion.d/nvm"
+fi
+
+# Aliases - Productivity shortcuts
+alias zshconfig="nano ~/.zshrc"
+alias ohmyzsh="cd ~/.oh-my-zsh"
+alias c="clear"
+alias ..="cd .."
+alias ...="cd ../.."
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh</code></pre>
+        <div class="note"><strong>⚠️ Note:</strong> If your old file had other lines you added yourself (PATH entries, aliases, the <code>.nvmrc</code> auto-switch), copy them back from the backup. The NVM lines are already included and do nothing until NVM is installed.</div>
+    </div>
+
+    <div class="card">
+        <h2>5. Finish</h2>
+        <ol><li>Close and reopen your terminal.</li><li>The Powerlevel10k wizard starts. If it does not, run <code>p10k configure</code>.</li><li>Follow the prompts to pick a style.</li></ol>
+        <div class="tip"><strong>💡 Tip:</strong> Run <code>p10k configure</code> again any time to change the look.</div>
+    </div>
+
+    <p class="next">Next: <a href="node.html">Node.js with NVM →</a></p>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

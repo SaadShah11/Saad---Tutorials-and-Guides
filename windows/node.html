@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js with NVM for Windows (Windows)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Windows guides</a>
+
+    <h1>📦 Node.js with NVM for Windows</h1>
+    <p class="subtitle">Install and switch between Node.js versions</p>
+
+    <div class="card">
+        <h2>Install</h2>
+        <div class="note"><strong>⚠️ Note:</strong> NVM for Windows is a separate project from the Mac and Linux NVM, so some commands differ. Uninstall any existing Node.js first.</div>
+        <pre><code>winget install --id CoreyButler.NVMforWindows -e</code></pre>
+        <p>Close and reopen PowerShell, then check:</p>
+        <pre><code>nvm version</code></pre>
+        <div class="tip"><strong>💡 Tip:</strong> Its authors describe 1.1.12 as the stable release and 1.2.x as a transition release. If you hit problems, install the stable one with <code>winget install --id CoreyButler.NVMforWindows -e --version 1.1.12</code>.</div>
+    </div>
+
+    <div class="card">
+        <h2>Install Node.js</h2>
+        <p><code>nvm install</code> and <code>nvm use</code> usually need PowerShell <strong>as Administrator</strong>.</p>
+        <pre><code>nvm install lts
+nvm use lts
+node --version</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Essential commands</h2>
+        <table class="command-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>nvm install lts</code></td><td>Install the latest LTS release</td></tr><tr><td><code>nvm install latest</code></td><td>Install the newest release</td></tr><tr><td><code>nvm install &lt;version&gt;</code></td><td>Install a specific version</td></tr><tr><td><code>nvm use &lt;version&gt;</code></td><td>Switch version</td></tr><tr><td><code>nvm list</code></td><td>List installed versions</td></tr><tr><td><code>nvm list available</code></td><td>List downloadable versions</td></tr><tr><td><code>nvm current</code></td><td>Show the active version</td></tr><tr><td><code>nvm uninstall &lt;version&gt;</code></td><td>Remove a version</td></tr></tbody></table>
+    </div>
+
+    <div class="card">
+        <h2>Per-project versions</h2>
+        <p>NVM for Windows does not reliably read <code>.nvmrc</code>, so pass the version yourself:</p>
+        <pre><code>nvm use (Get-Content .nvmrc)</code></pre>
+    </div>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

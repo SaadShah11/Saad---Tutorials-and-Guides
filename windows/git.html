@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git with Multiple Accounts (Windows)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Windows guides</a>
+
+    <h1>🚀 Git with Multiple Accounts</h1>
+    <p class="subtitle">Personal and work identities on Windows</p>
+
+    <div class="card">
+        <h2>How it works</h2>
+        <p>This sets up one computer for two Git identities (personal and work) without them mixing.</p>
+        <ul><li><strong>Authentication (SSH keys)</strong> proves who you are to GitHub or GitLab. It controls what you can push and pull.</li><li><strong>Authorship (Git config)</strong> is the name and email stamped on your commits.</li></ul>
+    </div>
+
+    <div class="card">
+        <h2>📥 Install Git</h2>
+        <p>Install Git, then close and reopen PowerShell:</p>
+        <pre><code>winget install --id Git.Git -e</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>🧹 Part 0: Start from a clean slate (optional)</h2>
+        <div class="note"><strong>⚠️ Warning:</strong> Skip this unless you want to start over. It moves your SSH keys and Git config aside, so you lose access to your remote servers until the new setup is done. The backups keep a timestamp, so running it twice does not overwrite them.</div>
+        <p>Clear the keys loaded in the SSH agent:</p>
+        <pre><code>ssh-add -D
+Stop-Service ssh-agent   # needs PowerShell as Administrator</code></pre>
+        <p>Back up the old files and create an empty SSH folder:</p>
+        <pre><code>$stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+if (Test-Path "$HOME\.ssh") { Move-Item "$HOME\.ssh" "$HOME\.ssh_backup_$stamp" }
+if (Test-Path "$HOME\.gitconfig") { Move-Item "$HOME\.gitconfig" "$HOME\.gitconfig_backup_$stamp" }
+mkdir "$HOME\.ssh"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>🔑 Part 1: SSH keys (authentication)</h2>
+        <h3>Start the SSH agent</h3>
+        <p>Open PowerShell <strong>as Administrator</strong>:</p>
+        <pre><code>Set-Service -Name ssh-agent -StartupType Automatic
+Start-Service ssh-agent</code></pre>
+        <p>Then close it and use a normal PowerShell window for the rest.</p>
+        <p>Create a separate key for each identity. Set a passphrase when asked.</p>
+        <h3>Generate the keys</h3>
+        <pre><code># Personal key
+ssh-keygen -t ed25519 -C "your-personal-email@example.com" -f "$HOME\.ssh\id_ed25519_personal"
+
+# Work key
+ssh-keygen -t ed25519 -C "your-work-email@example.com" -f "$HOME\.ssh\id_ed25519_work"</code></pre>
+        <h3>Add them to the agent</h3>
+        <pre><code>ssh-add "$HOME\.ssh\id_ed25519_personal"
+ssh-add "$HOME\.ssh\id_ed25519_work"</code></pre>
+        <h3>Make Git use the Windows SSH agent</h3>
+        <p>Git for Windows ships its own SSH, which cannot see the Windows agent. Point Git at the Windows one:</p>
+        <pre><code>git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"</code></pre>
+        <h3>Create the SSH config</h3>
+        <pre><code>New-Item -Path "$HOME\.ssh\config" -ItemType File
+notepad "$HOME\.ssh\config"</code></pre>
+        <p>Paste this and save. The file must have no <code>.txt</code> extension.</p>
+        <pre><code># --- Personal account ---
+Host github.com-personal
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_personal
+    IdentitiesOnly yes
+
+# --- Work account ---
+Host github.com-work
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_work
+    IdentitiesOnly yes
+
+# --- GitLab (uncomment if needed) ---
+# Host gitlab.com-work
+#     HostName gitlab.com
+#     User git
+#     IdentityFile ~/.ssh/id_ed25519_work
+#     IdentitiesOnly yes</code></pre>
+        <h3>Add the public keys to GitHub / GitLab</h3>
+        <p>Copy one key, then paste it into that account under <strong>Settings → SSH and GPG keys → New SSH key</strong>. Repeat for the other.</p>
+        <pre><code>Get-Content "$HOME\.ssh\id_ed25519_personal.pub" | Set-Clipboard</code></pre>
+        <pre><code>Get-Content "$HOME\.ssh\id_ed25519_work.pub" | Set-Clipboard</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>📝 Part 2: Git config (authorship)</h2>
+        <p>Pick <strong>one</strong> method.</p>
+        <h3>Method A: automatic by folder (recommended)</h3>
+        <p>Keep your projects in two folders:</p>
+        <pre><code>mkdir "$HOME\Projects\Personal", "$HOME\Projects\Work"</code></pre>
+        <p>Set your personal identity as the default:</p>
+        <pre><code>git config --global user.name "Your Personal Name"
+git config --global user.email "your-personal-email@example.com"</code></pre>
+        <p>Create the work config with <code>notepad &quot;$HOME\.gitconfig-work&quot;</code>:</p>
+        <pre><code>[user]
+    name = Your Work Name
+    email = your-work-email@example.com</code></pre>
+        <p>Run <code>git config --global --edit</code> and add this at the <strong>end</strong> of the file, so it overrides the default:</p>
+        <pre><code>[includeIf "gitdir/i:C:/Users/YourUserName/Projects/Work/"]
+    path = ~/.gitconfig-work</code></pre>
+        <p>Check it from inside any repo in the Work folder. It should print your work email:</p>
+        <pre><code>git config user.email</code></pre>
+        <h3>Method B: set it in every project</h3>
+        <p>Have no default identity, and tell Git to refuse commits until you set one:</p>
+        <pre><code>git config --global user.useConfigOnly true</code></pre>
+        <p>Then in each repo after <code>git clone</code> or <code>git init</code>:</p>
+        <pre><code>git config user.name "Your Name"
+git config user.email "the-right-email@example.com"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>⚡ Part 3: Daily use</h2>
+        <h3>Cloning</h3>
+        <p>Replace <code>github.com</code> in the SSH URL with your nickname:</p>
+        <pre><code># Personal
+git clone git@github.com-personal:user/repo.git
+
+# Work
+git clone git@github.com-work:user/repo.git</code></pre>
+        <h3>Updating an existing repo</h3>
+        <p>Check the current remote, then point it at the right nickname:</p>
+        <pre><code>git remote -v
+
+# Personal repo
+git remote set-url origin git@github.com-personal:user/repo.git
+
+# Work repo
+git remote set-url origin git@github.com-work:user/repo.git</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>🔧 Part 4: Testing and troubleshooting</h2>
+        <h3>Test the connection</h3>
+        <pre><code>ssh -T git@github.com-personal
+ssh -T git@github.com-work</code></pre>
+        <p>Success looks like: <code>Hi &lt;username&gt;! You've successfully authenticated...</code> Check that each one shows the right account.</p>
+        <h3>Permission denied (publickey)</h3>
+        <pre><code>git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.</code></pre>
+        <p>This usually means the remote URL uses plain <code>github.com</code>, which has no rule in your SSH config. Use <code>github.com-personal</code> or <code>github.com-work</code> instead (see Part 3). If the URL is right, run <code>ssh-add -l</code> to check the keys are loaded.</p>
+    </div>
+
+    <p class="next">Next: <a href="terminal.html">Terminal setup →</a></p>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>
