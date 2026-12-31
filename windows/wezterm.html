@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WezTerm (Windows)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Windows guides</a>
+
+    <h1>🖥️ WezTerm</h1>
+    <p class="subtitle">A fast terminal with tabs, splits and my theme, on Windows</p>
+
+    <div class="card">
+        <h2>1. Install</h2>
+        <pre><code>winget install --id wez.wezterm -e</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>2. Use my config</h2>
+        <p>My <a href="https://github.com/SaadShah11/Saad---Tutorials-and-Guides/blob/main/configs/wezterm/wezterm.lua" target="_blank">wezterm.lua</a> and its background image live in this project under <code>configs/wezterm/</code>. This backs up any existing config folder and links to that one (run it in PowerShell):</p>
+        <pre><code>$repo = "$HOME\Desktop\Development\Saad---Tutorials-and-Guides"
+if (!(Test-Path $repo)) { git clone https://github.com/SaadShah11/Saad---Tutorials-and-Guides.git $repo }
+
+$target = "$HOME\.config\wezterm"
+New-Item -ItemType Directory -Path "$HOME\.config" -Force | Out-Null
+$old = Get-Item $target -Force -ErrorAction SilentlyContinue
+if ($old -and $old.LinkType) { $old.Delete() }
+elseif ($old) { Rename-Item $target "wezterm.backup-$(Get-Date -Format yyyyMMdd-HHmmss)" }
+New-Item -ItemType Junction -Path $target -Target "$repo\configs\wezterm"</code></pre>
+        <p>Open WezTerm. It should look like this image, darkened, behind your text:</p>
+        <img src="../configs/wezterm/background.jpg" alt="Hollow Knight background used in WezTerm" class="preview">
+        <div class="note"><strong>⚠️ Note:</strong> This config is used instead of <code>%USERPROFILE%\.wezterm.lua</code>. If you have that older file, WezTerm now ignores it.</div>
+    </div>
+
+    <div class="card">
+        <h2>3. Make it yours</h2>
+        <p>Edit <code>wezterm.lua</code> and save. WezTerm reloads by itself.</p>
+        <table class="command-table"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td><code>color_scheme</code></td><td>Colors, currently Sakura (<a href="https://wezterm.org/colorschemes/index.html" target="_blank">see all</a>)</td></tr><tr><td><code>font_size</code></td><td>Text size, currently 12</td></tr><tr><td><code>initial_cols</code>, <code>initial_rows</code></td><td>Size of a new window</td></tr><tr><td><code>brightness</code></td><td>Background image brightness: 0.3 is dark, 1.0 is the original</td></tr><tr><td><code>window_background_opacity</code></td><td>See-through window: 1.0 is solid</td></tr></tbody></table>
+        <p>To change the picture, replace <code>background.jpg</code> and keep the name.</p>
+        <div class="tip"><strong>💡 Tip:</strong> WezTerm includes a font with icons, so the Oh My Posh prompt should work without setting a font.</div>
+    </div>
+
+    <div class="card">
+        <h2>4. Shortcuts</h2>
+        <p>These are WezTerm's defaults. My config does not change them.</p>
+        <table class="command-table"><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>New tab</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Close tab</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>Next tab</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>%</kbd></td><td>Split side by side</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>"</kbd></td><td>Split top and bottom</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Arrow</kbd></td><td>Move between panes</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Zoom the current pane in or out</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Search</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Command palette (find any action)</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Reload the config</td></tr></tbody></table>
+    </div>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

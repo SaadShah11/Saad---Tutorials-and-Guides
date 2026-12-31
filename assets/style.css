@@ -398,3 +398,10 @@ kbd {
 h1 { flex-wrap: wrap; }
 .guide-content h2 { border: none; padding: 0; }
 .guide-card:hover { text-decoration: none; }
+
+.preview {
+    display: block;
+    max-width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}

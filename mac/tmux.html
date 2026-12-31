@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tmux (macOS)</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span class="icon" id="theme-icon">🌙</span>
+    <span id="theme-text">Dark</span>
+</button>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to macOS guides</a>
+
+    <h1>🧩 Tmux</h1>
+    <p class="subtitle">Split panes and sessions that keep running, on macOS</p>
+
+    <div class="card">
+        <h2>1. Install</h2>
+        <p>Install tmux and its plugin manager:</p>
+        <pre><code>brew install tmux</code></pre>
+        <pre><code>git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm</code></pre>
+        <p>In iTerm2, go to <strong>Settings → Profiles → Keys</strong> and set the <strong>Option key</strong> you use to <code>Esc+</code>. Without this, the Option shortcuts do nothing.</p>
+    </div>
+
+    <div class="card">
+        <h2>2. Use my config</h2>
+        <p>My <a href="https://github.com/SaadShah11/Saad---Tutorials-and-Guides/blob/main/configs/tmux/.tmux.conf" target="_blank">.tmux.conf</a> lives in this project under <code>configs/tmux/</code>. This backs up your current file and links to it:</p>
+        <pre><code>REPO="$HOME/Desktop/Development/Saad---Tutorials-and-Guides"
+[ -d "$REPO" ] || git clone https://github.com/SaadShah11/Saad---Tutorials-and-Guides.git "$REPO"
+
+for f in .tmux.conf; do
+  [ -e ~/$f ] &amp;&amp; [ ! -L ~/$f ] &amp;&amp; mv ~/$f ~/$f.backup-$(date +%Y%m%d-%H%M%S)
+  ln -sfn "$REPO/configs/tmux/$f" ~/$f
+done</code></pre>
+        <p>Start tmux, then press <kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>I</kbd> (capital i) to install the plugins:</p>
+        <pre><code>tmux</code></pre>
+        <p>You get the Dracula theme, with CPU, battery, weather and time in the status bar.</p>
+    </div>
+
+    <div class="card">
+        <h2>3. Shortcuts</h2>
+        <p>For two-part shortcuts, press the first keys, let go, then press the second.</p>
+        <table class="command-table"><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd></td><td>The prefix (replaces the default <kbd>Ctrl</kbd>+<kbd>b</kbd>)</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>v</kbd></td><td>Split side by side</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>h</kbd></td><td>Split top and bottom</td></tr><tr><td><kbd>Option</kbd>+<kbd>Arrow</kbd></td><td>Move between panes</td></tr><tr><td><kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>→</kbd></td><td>Previous / next window</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>c</kbd></td><td>New window</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>d</kbd></td><td>Detach (the session keeps running)</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>Option</kbd>+<kbd>m</kbd></td><td>Turn mouse mode on or off</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>r</kbd></td><td>Reload the config</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>I</kbd></td><td>Install plugins</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>a</kbd> then <kbd>U</kbd></td><td>Update plugins</td></tr></tbody></table>
+        <div class="tip"><strong>💡 Tip:</strong> Hold <kbd>Option</kbd> in iTerm2 while dragging to select text normally when mouse mode is on.</div>
+    </div>
+
+    <div class="card">
+        <h2>4. Sessions</h2>
+        <pre><code>tmux new -s work
+tmux ls
+tmux attach -t work
+tmux kill-session -t work</code></pre>
+        <p>In order: start a named session, list sessions, reopen one, and close one.</p>
+    </div>
+
+    <p class="next">Next: <a href="wezterm.html">WezTerm →</a></p>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>
